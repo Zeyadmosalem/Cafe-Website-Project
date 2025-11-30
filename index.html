@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CafeShop - Classic Coffee Experience</title>
+    <meta name="description"
+        content="THE CafeShop - Serving coffee the old fashioned way. Want coffee? This is the place.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">THE CafeShop</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Want coffee? <br><span>This is the place.</span></h1>
+                <p>Experiencing coffee the old fashioned way.</p>
+                <a href="menu.html" class="btn btn-primary">View Menu</a>
+            </div>
+        </section>
+
+        <section class="intro">
+            <div class="container">
+                <h2>Classic & Peaceful</h2>
+                <p>At THE CafeShop, we believe in the timeless art of coffee making. No gimmicks, just pure,
+                    high-quality beans brewed with expertise and patience. Step into our world of calm and aroma.</p>
+            </div>
+        </section>
+
+        <section id="assistant-barista-teaser" class="assistant-teaser">
+            <div class="container">
+                <h2>Not sure what to order?</h2>
+                <p>Let our Assistant Barista help you decide.</p>
+                <button id="start-assistant-btn" class="btn btn-secondary">Ask the Barista</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 THE CafeShop. All rights reserved.</p>
+            <p>123 Coffee Lane, Brewtown</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- Assistant Barista Modal -->
+    <div id="barista-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="barista-step-1" class="barista-step">
+                <h2>Hello! I'm your Assistant Barista.</h2>
+                <p>How are you feeling right now?</p>
+                <div class="options-grid">
+                    <button class="btn btn-option" data-mood="tired">Tired & Need Energy</button>
+                    <button class="btn btn-option" data-mood="relaxed">Relaxed & Chill</button>
+                    <button class="btn btn-option" data-mood="adventurous">Adventurous</button>
+                    <button class="btn btn-option" data-mood="sweet">Craving Something Sweet</button>
+                </div>
+            </div>
+            <div id="barista-result" class="barista-step hidden">
+                <h2>I recommend...</h2>
+                <div id="recommendation-content">
+                    <!-- Content injected by JS -->
+                </div>
+                <button id="reset-barista" class="btn btn-secondary">Ask Again</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
