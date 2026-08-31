@@ -390,6 +390,21 @@ ul {
     resize: vertical;
 }
 
+.form-note {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-status {
+    margin-top: var(--spacing-sm);
+    padding: 0.75rem;
+    background-color: #EFEBE5;
+    border-left: 3px solid var(--color-primary);
+    font-size: 0.95rem;
+}
+
 /* Game Floating Bubble */
 .game-fab {
     position: fixed;

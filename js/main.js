@@ -87,4 +87,16 @@ document.addEventListener('DOMContentLoaded', () => {
         step1.classList.remove('hidden');
         resultStep.classList.add('hidden');
     }
+
+    // Contact Form (demo only - there is no backend, nothing is sent)
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const status = document.getElementById('form-status');
+            status.textContent = 'Thanks for trying it. This is a demo form, so nothing was actually sent.';
+            status.hidden = false;
+            contactForm.reset();
+        });
+    }
 });
