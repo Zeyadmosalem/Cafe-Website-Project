@@ -1,6 +1,6 @@
-# THE CafeShop ☕
+# The Cafe ☕
 
-A classic, old-fashioned website for **THE CafeShop**, a place dedicated to the timeless art of coffee making.
+A classic, old-fashioned website for **The Cafe**, a place dedicated to the timeless art of coffee making.
 
 ## 🌟 Features
 
