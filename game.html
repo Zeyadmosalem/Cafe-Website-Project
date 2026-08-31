@@ -221,7 +221,7 @@
 
     <script>
         const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d', { alpha: false });
+        const ctx = canvas.getContext('2d');
 
         // Game State
         let gameLoopId;
@@ -229,6 +229,9 @@
         let lives = 3;
         let gameActive = false;
         let frames = 0;
+        let lastTime = 0;
+        let shakeUntil = 0;
+        let dpr = 1;
 
         // Physics & Difficulty
         let spawnRate = 60;
@@ -255,12 +258,12 @@
                 this.y = height - (this.height * 1.5);
             }
 
-            update() {
+            update(dt) {
                 this.targetX = inputX;
                 this.targetX = Math.max(this.width / 2 + 10, Math.min(width - this.width / 2 - 10, this.targetX));
 
                 const dx = this.targetX - this.x;
-                this.x += dx * 0.15;
+                this.x += dx * Math.min(1, 0.15 * dt);
                 this.tilt = dx * -0.005;
                 this.tilt = Math.max(-0.1, Math.min(0.1, this.tilt));
             }
@@ -351,9 +354,9 @@
                 this.color = Math.random() > 0.5 ? '#4a3728' : '#3e2723';
             }
 
-            update() {
-                this.y += this.speedY;
-                this.rotation += this.rotationSpeed;
+            update(dt) {
+                this.y += this.speedY * dt;
+                this.rotation += this.rotationSpeed * dt;
             }
 
             draw() {
@@ -403,11 +406,11 @@
                 }
             }
 
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.vy += this.gravity;
-                this.life -= 0.02;
+            update(dt) {
+                this.x += this.vx * dt;
+                this.y += this.vy * dt;
+                this.vy += this.gravity * dt;
+                this.life -= 0.02 * dt;
             }
 
             draw() {
@@ -425,15 +428,15 @@
             for (let i = 0; i < 3; i++) particles.push(new Particle(x + (Math.random() - 0.5) * 20, y, 'steam'));
         }
 
-        function checkCollision(bean, mug) {
-            const catchY = mug.y + 10;
+        function checkCollision(bean, cup) {
+            const catchY = cup.y + 10;
             const catchHeight = 20;
-            const catchWidth = mug.width * 0.8;
+            const catchWidth = cup.width * 0.8;
 
             if (bean.y + bean.size / 2 > catchY &&
                 bean.y - bean.size / 2 < catchY + catchHeight &&
-                bean.x > mug.x - catchWidth / 2 &&
-                bean.x < mug.x + catchWidth / 2) {
+                bean.x > cup.x - catchWidth / 2 &&
+                bean.x < cup.x + catchWidth / 2) {
                 return true;
             }
             return false;
@@ -447,14 +450,16 @@
             <ellipse cx="50" cy="50" rx="45" ry="30" fill="#c68c42" transform="rotate(-30 50 50)"/>
             <path d="M20 60 Q 50 20 80 40" stroke="#5d4037" stroke-width="5" fill="none" transform="rotate(-30 50 50)"/>
         </svg>`;
-            for (let i = 0; i < lives; i++) container.innerHTML += beanSVG;
+            container.innerHTML = beanSVG.repeat(lives);
         }
 
         function resize() {
             width = window.innerWidth;
             height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
+            dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             if (inputX === 0) inputX = width / 2;
             if (mug) mug.resize();
         }
@@ -475,6 +480,8 @@
             difficultyMultiplier = 1;
             spawnRate = 80;
             frames = 0;
+            lastTime = 0;
+            shakeUntil = 0;
             beans = [];
             particles = [];
             mug = new Mug();
@@ -488,7 +495,7 @@
             document.getElementById('gameOverScreen').classList.remove('active');
             resetGame();
             gameActive = true;
-            gameLoop();
+            gameLoopId = requestAnimationFrame(gameLoop);
         }
 
         function gameOver() {
@@ -498,32 +505,44 @@
             document.getElementById('gameOverScreen').classList.add('active');
         }
 
-        function gameLoop() {
+        function gameLoop(timestamp) {
             if (!gameActive) return;
+
+            // Normalise movement to a 60fps baseline so the game runs at the same
+            // speed on any refresh rate. Clamped so a backgrounded tab does not
+            // teleport everything forward on the next frame.
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min((timestamp - lastTime) / (1000 / 60), 3);
+            lastTime = timestamp;
 
             difficultyMultiplier = 1 + (score * 0.03);
             spawnRate = Math.max(20, 80 - (score * 1.5));
-            ctx.clearRect(0, 0, width, height);
 
-            frames++;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, width, height);
+            if (timestamp < shakeUntil) {
+                ctx.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
+            }
+
+            frames += dt;
             if (frames > spawnRate) {
                 beans.push(new Bean());
                 frames = 0;
             }
 
-            mug.update();
+            mug.update(dt);
             mug.draw();
 
             for (let i = particles.length - 1; i >= 0; i--) {
                 let p = particles[i];
-                p.update();
+                p.update(dt);
                 p.draw();
                 if (p.life <= 0) particles.splice(i, 1);
             }
 
             for (let i = beans.length - 1; i >= 0; i--) {
                 let b = beans[i];
-                b.update();
+                b.update(dt);
                 b.draw();
 
                 if (checkCollision(b, mug)) {
@@ -538,8 +557,7 @@
                     beans.splice(i, 1);
                     lives--;
                     updateLivesUI();
-                    ctx.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
-                    setTimeout(() => ctx.setTransform(1, 0, 0, 1, 0, 0), 50);
+                    shakeUntil = timestamp + 100;
 
                     if (lives <= 0) {
                         gameOver();
