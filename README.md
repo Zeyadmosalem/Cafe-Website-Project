@@ -3,14 +3,15 @@
 Static site for a fictional coffee shop — hand-written HTML, CSS and JavaScript. No frameworks, no build step, no dependencies.
 
 **[Live site →](https://zeyadmosalem.github.io/Cafe-Website-Project/)**
+[![Tests](https://github.com/Zeyadmosalem/Cafe-Website-Project/actions/workflows/test.yml/badge.svg)](https://github.com/Zeyadmosalem/Cafe-Website-Project/actions/workflows/test.yml)
 
-<!-- Screenshot: drop a PNG at docs/screenshot.png and uncomment the line below.
-![The Cafe](docs/screenshot.png)
--->
+![The Cafe home page](docs/screenshot-home.jpg)
 
 ## What's here
 
-**The Daily Grind** — [`game.html`](game.html)
+**The Daily Grind** — [`game.html`](game.html) · [play it →](https://zeyadmosalem.github.io/Cafe-Website-Project/game.html)
+
+![The Daily Grind](docs/screenshot-game.jpg)
 
 A canvas arcade game written from scratch, no game library. Catch falling coffee beans in a mug before you run out of lives. The mug is drawn with bezier curves and layered linear/radial gradients rather than a sprite; misses trigger a screen shake, and catches spawn a two-type particle system (splash and steam, with different gravity). Difficulty scales with score by raising fall speed and tightening the spawn interval.
 
@@ -46,7 +47,8 @@ css/style.css            All site styling
 js/main.js               Barista modal + contact form
 assets/images/           Photography and logo
 tests/game.test.mjs      Characterisation tests for the game loop
-.github/workflows/       Test + deploy to GitHub Pages
+.github/workflows/       CI — runs the tests
+docs/                    README screenshots
 ```
 
 ## Running locally
