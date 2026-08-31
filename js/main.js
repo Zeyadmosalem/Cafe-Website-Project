@@ -15,23 +15,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const recommendations = {
         tired: {
             name: "Classic Espresso",
-            desc: "A double shot of pure energy to wake you up.",
-            img: "assets/images/espresso.jpg"
+            desc: "A double shot of pure energy to wake you up."
         },
         relaxed: {
             name: "Cafe Latte",
-            desc: "Smooth, creamy, and perfect for sipping slowly.",
-            img: "assets/images/latte.jpg"
+            desc: "Smooth, creamy, and perfect for sipping slowly."
         },
         adventurous: {
             name: "Cold Brew with Tonic",
-            desc: "Unexpectedly refreshing and complex.",
-            img: "assets/images/coldbrew.jpg"
+            desc: "Unexpectedly refreshing and complex."
         },
         sweet: {
             name: "Caramel Macchiato",
-            desc: "A sweet treat with a coffee kick.",
-            img: "assets/images/macchiato.jpg"
+            desc: "A sweet treat with a coffee kick."
         }
     };
 
@@ -51,11 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Click Outside to Close
-    window.onclick = function (event) {
-        if (event.target == modal) {
+    window.addEventListener('click', (event) => {
+        if (modal && event.target === modal) {
             modal.style.display = "none";
         }
-    }
+    });
 
     // Handle Option Click
     optionBtns.forEach(button => {

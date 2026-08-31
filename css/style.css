@@ -110,12 +110,6 @@ ul {
     align-items: center;
 }
 
-.logo-img {
-    height: 60px;
-    width: auto;
-    max-width: 200px;
-    object-fit: contain;
-}
 
 .main-nav ul {
     display: flex;
