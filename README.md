@@ -69,7 +69,7 @@ test runner:
 node --test
 ```
 
-CI runs them on every push before deploying.
+CI runs them on every push and pull request.
 
 ## Notes
 
