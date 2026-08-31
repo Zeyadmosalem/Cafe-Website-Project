@@ -37,14 +37,16 @@ Playfair Display for headings, Lora for body. Responsive with CSS Grid and a sin
 ## Structure
 
 ```
-index.html          Home — hero, intro, barista modal, game teaser
-menu.html           Nine items, responsive grid
-about.html          Story page
-contact.html        Info and a demo contact form
-game.html           The Daily Grind (self-contained: markup, styles, game loop)
-css/style.css       All site styling
-js/main.js          Barista modal + contact form
-assets/images/      Photography and logo
+index.html               Home — hero, intro, barista modal, game teaser
+menu.html                Nine items, responsive grid
+about.html               Story page
+contact.html             Info and a demo contact form
+game.html                The Daily Grind (self-contained: markup, styles, game loop)
+css/style.css            All site styling
+js/main.js               Barista modal + contact form
+assets/images/           Photography and logo
+tests/game.test.mjs      Characterisation tests for the game loop
+.github/workflows/       Test + deploy to GitHub Pages
 ```
 
 ## Running locally
@@ -55,6 +57,19 @@ No build step. Open `index.html` directly, or serve the folder:
 python -m http.server 8000
 # then visit http://localhost:8000
 ```
+
+## Tests
+
+The game loop has characterisation tests covering frame-rate independence, the
+collision box, and HiDPI canvas scaling. They parse `game.html`, stub the DOM and
+canvas, and exercise the real classes — no dependencies, just the Node built-in
+test runner:
+
+```bash
+node --test
+```
+
+CI runs them on every push before deploying.
 
 ## Notes
 
