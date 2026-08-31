@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('THE CafeShop - Main JS Loaded');
+    console.log('The Cafe - Main JS Loaded');
 
     // Modal Elements
     const modal = document.getElementById('barista-modal');
