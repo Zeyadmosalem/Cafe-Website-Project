@@ -1,46 +1,67 @@
-# The Cafe ☕
+# The Cafe
 
-A classic, old-fashioned website for **The Cafe**, a place dedicated to the timeless art of coffee making.
+Static site for a fictional coffee shop — hand-written HTML, CSS and JavaScript. No frameworks, no build step, no dependencies.
 
-## 🌟 Features
+**[Live site →](https://zeyadmosalem.github.io/Cafe-Website-Project/)**
 
-*   **Classic Design**: A peaceful, coffee-centric aesthetic with warm colors and serif typography.
-*   **Menu Showcase**: A visual grid displaying coffee options with hover animations.
-*   **Assistant Barista**: An interactive feature that recommends drinks based on your current mood.
-*   **Responsive Layout**: Fully optimized for both desktop and mobile devices.
-*   **About Us**: A dedicated section telling the story of the cafe's tradition.
+<!-- Screenshot: drop a PNG at docs/screenshot.png and uncomment the line below.
+![The Cafe](docs/screenshot.png)
+-->
 
-## 🛠️ Technologies Used
+## What's here
 
-*   **HTML5**: Semantic structure.
-*   **CSS3**: Custom styling with variables, flexbox, and grid (No frameworks).
-*   **JavaScript (Vanilla)**: Logic for the Assistant Barista modal and interactions.
+**The Daily Grind** — [`game.html`](game.html)
 
-## 🚀 Getting Started
+A canvas arcade game written from scratch, no game library. Catch falling coffee beans in a mug before you run out of lives. The mug is drawn with bezier curves and layered linear/radial gradients rather than a sprite; misses trigger a screen shake, and catches spawn a two-type particle system (splash and steam, with different gravity). Difficulty scales with score by raising fall speed and tightening the spawn interval.
 
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/Zeyadmosalem/Cafe-Website-Project.git
-    ```
-2.  Navigate to the project folder:
-    ```bash
-    cd Cafe-Website-Project
-    ```
-3.  Open `index.html` in your web browser to view the site.
+**Assistant Barista** — [`index.html`](index.html)
 
-## 📂 Project Structure
+A modal that recommends a drink from a mood picked out of four options. Small, but it's the one piece of state on the site.
 
-*   `index.html`: Home page.
-*   `menu.html`: Menu page.
-*   `about.html`: About/Story page.
-*   `css/style.css`: Main stylesheet.
-*   `js/main.js`: JavaScript logic.
-*   `assets/images/`: Directory for project images.
+**Content pages** — home, menu, about, contact. Nine menu items priced in EGP, with image fallbacks so the layout survives a missing asset.
 
-## 📸 Screenshots
+## Design
 
-*(Add screenshots of your website here later)*
+One stylesheet, [`css/style.css`](css/style.css), built on CSS custom properties rather than a framework:
 
-## 👤 Author
+| Token | Value | |
+|---|---|---|
+| `--color-primary` | `#6F4E37` | coffee bean |
+| `--color-secondary` | `#A67B5B` | latte |
+| `--color-accent` | `#C19A6B` | caramel |
+| `--color-bg` | `#FDFBF7` | cream |
+| `--color-text` | `#4A3B32` | dark roast |
 
-**Zeyad** - [GitHub Profile](https://github.com/Zeyadmosalem)
+Playfair Display for headings, Lora for body. Responsive with CSS Grid and a single breakpoint at 768px.
+
+## Structure
+
+```
+index.html          Home — hero, intro, barista modal, game teaser
+menu.html           Nine items, responsive grid
+about.html          Story page
+contact.html        Info and a demo contact form
+game.html           The Daily Grind (self-contained: markup, styles, game loop)
+css/style.css       All site styling
+js/main.js          Barista modal + contact form
+assets/images/      Photography and logo
+```
+
+## Running locally
+
+No build step. Open `index.html` directly, or serve the folder:
+
+```bash
+python -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Notes
+
+- **The contact form is a demo.** The cafe is fictional, so there is no inbox behind it and the form says as much rather than pretending to send.
+- **Menu images fall back** to generated placeholders if an asset is missing, so the grid never collapses.
+- The game page is deliberately self-contained — markup, styles and the ~330-line game loop all live in `game.html`.
+
+## Author
+
+**Zeyad M. Salem** — [GitHub](https://github.com/Zeyadmosalem) · [LinkedIn](https://www.linkedin.com/in/zeyadmosalem/)
