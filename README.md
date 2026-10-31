@@ -15,11 +15,13 @@ Static site for a fictional coffee shop — hand-written HTML, CSS and JavaScrip
 
 A canvas arcade game written from scratch, no game library. Catch falling coffee beans in a mug before you run out of lives. The mug is drawn with bezier curves and layered linear/radial gradients rather than a sprite; misses trigger a screen shake, and catches spawn a two-type particle system (splash and steam, with different gravity). Difficulty scales with score by raising fall speed and tightening the spawn interval.
 
+Plays with a mouse, touch, or the keyboard (← → / A D). P or Esc pauses, and the game pauses itself when you switch tabs. Your best score is kept in `localStorage`.
+
 **Assistant Barista** — [`index.html`](index.html)
 
-A modal that recommends a drink from a mood picked out of four options. Small, but it's the one piece of state on the site.
+A native `<dialog>` that recommends something from the menu based on your mood. Every pick is a real menu item, shown with its photo and price and linked straight to its card on the menu page. A test keeps the picks in sync with `menu.html`.
 
-**Content pages** — home, menu, about, contact. Nine menu items priced in EGP, with image fallbacks so the layout survives a missing asset.
+**Content pages** — home, menu, about, contact. Ten items priced in EGP, grouped into Coffee and Bakery & Sweets. If a photo fails to load, its slot falls back to a coffee-coloured block so the grid never collapses.
 
 ## Design
 
@@ -33,20 +35,25 @@ One stylesheet, [`css/style.css`](css/style.css), built on CSS custom properties
 | `--color-bg` | `#FDFBF7` | cream |
 | `--color-text` | `#4A3B32` | dark roast |
 
-Playfair Display for headings, Lora for body. Responsive with CSS Grid and a single breakpoint at 768px.
+Playfair Display for headings, Lora for body. Fluid type with `clamp()`, CSS Grid layouts, and a collapsible nav below 768px.
+
+**Accessibility:** skip link, visible focus outlines, `aria-current` navigation, a focus-trapping dialog, a fully keyboard-playable game, and `prefers-reduced-motion` support. Hover effects only apply on devices that can hover, so taps don't leave buttons stuck.
 
 ## Structure
 
 ```
-index.html               Home — hero, intro, barista modal, game teaser
-menu.html                Nine items, responsive grid
+index.html               Home — hero, favourites, barista dialog, game teaser, hours
+menu.html                Ten items in two categories, anchor-linkable cards
 about.html               Story page
 contact.html             Info and a demo contact form
-game.html                The Daily Grind (self-contained: markup, styles, game loop)
-css/style.css            All site styling
-js/main.js               Barista modal + contact form
-assets/images/           Photography and logo
+game.html                The Daily Grind markup
+css/style.css            Site styling
+css/game.css             Game styling
+js/main.js               Nav toggle, barista picks + dialog, image fallbacks, contact form
+js/game.js               Game loop
+assets/images/           Photography, logo and favicons
 tests/game.test.mjs      Characterisation tests for the game loop
+tests/site.test.mjs      Page integrity: meta, CSP, links, images, menu/barista sync
 .github/workflows/       CI — runs the tests
 docs/                    README screenshots
 ```
@@ -62,10 +69,10 @@ python -m http.server 8000
 
 ## Tests
 
-The game loop has characterisation tests covering frame-rate independence, the
-collision box, and HiDPI canvas scaling. They parse `game.html`, stub the DOM and
-canvas, and exercise the real classes — no dependencies, just the Node built-in
-test runner:
+Two suites, no dependencies, just the Node built-in test runner:
+
+- **`game.test.mjs`** loads `js/game.js` against a stubbed DOM and canvas and exercises the real classes: frame-rate independence, the collision box, HiDPI scaling, keyboard movement, and best-score storage (including when storage throws).
+- **`site.test.mjs`** checks every page: it has a title, description, favicon and a single `<h1>`; it has no inline script or style (so the CSP can forbid them); every local link, asset and `#fragment` resolves; every image has alt text and dimensions; and every Assistant Barista pick and home-page favourite matches the menu's name, price and photo.
 
 ```bash
 node --test
@@ -76,8 +83,8 @@ CI runs them on every push and pull request.
 ## Notes
 
 - **The contact form is a demo.** The cafe is fictional, so there is no inbox behind it and the form says as much rather than pretending to send.
-- **Menu images fall back** to generated placeholders if an asset is missing, so the grid never collapses.
-- The game page is deliberately self-contained — markup, styles and the ~330-line game loop all live in `game.html`.
+- **Strict Content-Security-Policy.** No page uses inline scripts, inline styles or event-handler attributes, so the CSP omits `'unsafe-inline'` and allows only same-origin code plus Google Fonts. `site.test.mjs` fails if anything inline creeps back in.
+- **Images** are capped at the size they're displayed at and carry explicit dimensions, so there's no layout shift. The photo set went from 5.2 MB to 1.5 MB.
 
 ## Author
 
