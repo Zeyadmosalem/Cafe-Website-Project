@@ -16,6 +16,8 @@
     /* Latte */
     --color-accent: #C19A6B;
     /* Gold/Caramel */
+    --color-price: #8B5E3C;
+    /* Darker latte for small text: 5.6:1 on white (latte itself is 3.7:1) */
     --color-white: #FFFFFF;
 
     --font-heading: 'Playfair Display', Georgia, serif;
@@ -439,7 +441,7 @@ ul {
 
 .price {
     font-weight: 600;
-    color: var(--color-secondary);
+    color: var(--color-price);
     font-size: 1.1rem;
     white-space: nowrap;
 }
@@ -664,7 +666,8 @@ ul {
 
 .main-footer h2 {
     font-size: 1.1rem;
-    color: var(--color-accent);
+    color: #D9B88C;
+    /* Lighter caramel: 5.7:1 on the dark footer */
     margin-bottom: var(--spacing-xs);
 }
 
