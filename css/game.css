@@ -1,0 +1,243 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #fdf5e6;
+    color: #4A3B32;
+    font-family: 'Lora', Georgia, serif;
+    touch-action: none;
+}
+
+:focus-visible {
+    outline: 3px solid #C19A6B;
+    outline-offset: 3px;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(circle at center, #fff8e1 0%, #e6dcc8 100%);
+}
+
+/* UI Layers */
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.hud-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.score-board {
+    text-align: left;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.score-label {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.score-val {
+    font-size: 3rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #6F4E37;
+    border: 2px solid #6F4E37;
+    padding: 8px 16px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: #6F4E37;
+    color: #fff;
+}
+
+.lives-container {
+    display: flex;
+    gap: 10px;
+}
+
+.life-bean {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Menus */
+.menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(253, 251, 247, 0.85);
+    /* Matches site cream color */
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    text-align: center;
+}
+
+/* Visibility flips on instantly when showing (so buttons can take focus
+   right away) and only lags behind the fade when hiding. */
+.menu-screen.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+}
+
+h1,
+h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    color: #6F4E37;
+    margin-bottom: 1rem;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #6B5D53;
+    font-size: 1.25rem;
+    margin: 0 0 2rem;
+}
+
+.controls-hint {
+    color: #6B5D53;
+    font-size: 0.95rem;
+    margin: 1.5rem 0 0;
+    max-width: 30rem;
+}
+
+.best-line {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #A67B5B;
+    font-size: 1.2rem;
+    margin: 0 0 1.5rem;
+    min-height: 1.5em;
+}
+
+.final-title {
+    color: #A67B5B;
+}
+
+.final-score {
+    margin-bottom: 1rem;
+}
+
+.final-score .subtitle {
+    margin-bottom: 0.5rem;
+}
+
+.final-score-val {
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #6F4E37;
+    margin: 0;
+}
+
+.return-link {
+    margin-top: 1.5rem;
+    color: #6F4E37;
+    text-decoration: underline;
+}
+
+.btn-game {
+    background-color: #6F4E37;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-family: 'Playfair Display', Georgia, serif;
+    box-shadow: 0 5px 15px rgba(111, 78, 55, 0.3);
+    transition: transform 0.2s, background 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-game:hover {
+    transform: translateY(-2px);
+    background-color: #5d4037;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Wood Texture Overlay */
+.wood-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 480px) {
+    .score-val {
+        font-size: 2.2rem;
+    }
+
+    .back-btn {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-screen,
+    .btn-game,
+    .back-btn {
+        transition: none;
+    }
+}
