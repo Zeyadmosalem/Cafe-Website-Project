@@ -3,10 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://placehold.co; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Cafe - Classic Coffee Experience</title>
     <meta name="description" content="The Cafe - Serving coffee the old fashioned way. Want coffee? This is the place.">
+    <meta name="theme-color" content="#6F4E37">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,18 +17,22 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
         rel="stylesheet">
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
         <div class="container">
-            <div class="logo">
-                <a href="index.html">The Cafe</a>
-            </div>
-            <nav class="main-nav">
+            <a class="logo" href="index.html">The Cafe</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bar"></span>
+                <span class="sr-only">Menu</span>
+            </button>
+            <nav class="main-nav" id="site-nav" aria-label="Main">
                 <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
                     <li><a href="menu.html">Menu</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -34,78 +41,166 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="hero">
             <div class="hero-content">
-                <h1>Want coffee? <br><span>This is the place.</span></h1>
+                <h1>Want coffee? <span>This is the place.</span></h1>
                 <p>Experiencing coffee the old fashioned way.</p>
-                <a href="menu.html" class="btn btn-primary">View Menu</a>
+                <a href="menu.html" class="btn">View Menu</a>
             </div>
         </section>
 
-        <section class="intro">
+        <section class="section intro">
             <div class="container">
-                <h2>Classic & Peaceful</h2>
+                <h2>Classic &amp; Peaceful</h2>
                 <p>At The Cafe, we believe in the timeless art of coffee making. No gimmicks, just pure, high-quality
                     beans brewed with expertise and patience. Step into our world of calm and aroma.</p>
             </div>
         </section>
 
-        <section id="assistant-barista-teaser" class="assistant-teaser">
+        <section class="section section-alt" aria-labelledby="favourites-title">
             <div class="container">
-                <h2>Not sure what to order?</h2>
-                <p>Let our Assistant Barista help you decide.</p>
-                <button id="start-assistant-btn" class="btn btn-secondary">Ask the Barista</button>
+                <h2 id="favourites-title" class="section-intro">House Favourites</h2>
+                <div class="menu-grid">
+                    <article class="menu-item">
+                        <div class="menu-img">
+                            <img src="assets/images/spanish-latte.jpg" alt="" width="800" height="1200"
+                                loading="lazy">
+                        </div>
+                        <div class="menu-details">
+                            <div class="menu-heading">
+                                <h3>Spanish Latte</h3>
+                                <p class="price">95 EGP</p>
+                            </div>
+                            <p class="desc">Espresso with normal and condensed milk, slightly sweeter than a regular
+                                latte.</p>
+                        </div>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-img">
+                            <img src="assets/images/turkish-coffee.jpg" alt="" width="800" height="800"
+                                loading="lazy">
+                        </div>
+                        <div class="menu-details">
+                            <div class="menu-heading">
+                                <h3>Turkish Coffee</h3>
+                                <p class="price">40 EGP</p>
+                            </div>
+                            <p class="desc">Traditional unfiltered coffee, finely ground and simmered. Served with a
+                                glass of water.</p>
+                        </div>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-img">
+                            <img src="assets/images/cheesecake.jpg" alt="" width="800" height="1000" loading="lazy">
+                        </div>
+                        <div class="menu-details">
+                            <div class="menu-heading">
+                                <h3>Cherry Cheesecake</h3>
+                                <p class="price">75 EGP</p>
+                            </div>
+                            <p class="desc">Baked New York style on a biscuit base, topped with sour cherries.</p>
+                        </div>
+                    </article>
+                </div>
+                <p class="section-cta"><a href="menu.html" class="btn btn-primary">See the Full Menu</a></p>
             </div>
         </section>
 
-        <section class="game-teaser">
+        <section class="section teaser">
+            <div class="container">
+                <h2>Not sure what to order?</h2>
+                <p>Let our Assistant Barista help you decide.</p>
+                <button id="start-assistant-btn" class="btn btn-secondary" type="button" aria-haspopup="dialog">Ask
+                    the Barista</button>
+            </div>
+        </section>
+
+        <section class="section section-alt teaser">
             <div class="container">
                 <h2>The Daily Grind</h2>
                 <p>Think you have what it takes to be a master barista? Catch the falling beans and keep the coffee
-                    flowing in our new mini-game!</p>
+                    flowing in our mini-game.</p>
                 <a href="game.html" class="btn btn-primary">Play Now</a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="visit-title">
+            <div class="container">
+                <h2 id="visit-title" class="section-intro">Come Visit</h2>
+                <div class="visit-grid">
+                    <div>
+                        <h3>Find Us</h3>
+                        <p>123 Coffee Lane<br>Brewtown</p>
+                    </div>
+                    <div>
+                        <h3>Weekdays</h3>
+                        <p>7:00 AM - 8:00 PM</p>
+                    </div>
+                    <div>
+                        <h3>Weekends</h3>
+                        <p>8:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2024 The Cafe. All rights reserved.</p>
-            <p>123 Coffee Lane, Brewtown</p>
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">The Cafe</p>
+                    <p>Coffee the old fashioned way.</p>
+                </div>
+                <div>
+                    <h2>Visit</h2>
+                    <p>123 Coffee Lane, Brewtown</p>
+                    <p>Mon - Fri: 7 AM - 8 PM<br>Sat - Sun: 8 AM - 9 PM</p>
+                </div>
+                <nav aria-label="Footer">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="game.html">The Daily Grind</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="footer-bottom">&copy; 2026 The Cafe. A fictional coffee shop.</p>
         </div>
     </footer>
 
     <!-- Game Floating Bubble -->
-    <a href="game.html" class="game-fab" title="Play The Daily Grind">
-        <span>Play<br>Game ☕</span>
+    <a href="game.html" class="game-fab" aria-label="Play The Daily Grind">
+        <span aria-hidden="true">Play<br>Game ☕</span>
     </a>
 
-    <script src="js/main.js"></script>
-
-    <!-- Assistant Barista Modal -->
-    <div id="barista-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div id="barista-step-1" class="barista-step">
-                <h2>Hello! I'm your Assistant Barista.</h2>
-                <p>How are you feeling right now?</p>
-                <div class="options-grid">
-                    <button class="btn btn-option" data-mood="tired">Tired & Need Energy</button>
-                    <button class="btn btn-option" data-mood="relaxed">Relaxed & Chill</button>
-                    <button class="btn btn-option" data-mood="adventurous">Adventurous</button>
-                    <button class="btn btn-option" data-mood="sweet">Craving Something Sweet</button>
-                </div>
-            </div>
-            <div id="barista-result" class="barista-step hidden">
-                <h2>I recommend...</h2>
-                <div id="recommendation-content">
-                    <!-- Content injected by JS -->
-                </div>
-                <button id="reset-barista" class="btn btn-secondary">Ask Again</button>
+    <!-- Assistant Barista Dialog -->
+    <dialog id="barista-modal" class="modal" aria-labelledby="barista-title">
+        <button class="close-modal" type="button" aria-label="Close">&times;</button>
+        <div id="barista-step-1" class="barista-step">
+            <h2 id="barista-title">Hello! I'm your Assistant Barista.</h2>
+            <p>How are you feeling right now?</p>
+            <div class="options-grid">
+                <button class="btn btn-option" type="button" data-mood="tired">Tired &amp; Need Energy</button>
+                <button class="btn btn-option" type="button" data-mood="relaxed">Relaxed &amp; Chill</button>
+                <button class="btn btn-option" type="button" data-mood="adventurous">Adventurous</button>
+                <button class="btn btn-option" type="button" data-mood="sweet">Craving Something Sweet</button>
+                <button class="btn btn-option" type="button" data-mood="hot">Too Hot Outside</button>
+                <button class="btn btn-option" type="button" data-mood="hungry">A Little Hungry</button>
             </div>
         </div>
-    </div>
+        <div id="barista-result" class="barista-step hidden">
+            <h2>I recommend...</h2>
+            <div id="recommendation-content" class="recommendation" aria-live="polite"></div>
+            <div class="btn-row">
+                <a id="recommendation-link" class="btn btn-primary" href="menu.html">See it on the Menu</a>
+                <button id="reset-barista" class="btn btn-secondary" type="button">Ask Again</button>
+            </div>
+        </div>
+    </dialog>
 </body>
 
 </html>

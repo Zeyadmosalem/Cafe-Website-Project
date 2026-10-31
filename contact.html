@@ -3,36 +3,45 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://placehold.co; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - The Cafe</title>
+    <meta name="description" content="Find The Cafe at 123 Coffee Lane, Brewtown. Opening hours, phone and email.">
+    <meta name="theme-color" content="#6F4E37">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
         rel="stylesheet">
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
         <div class="container">
-            <div class="logo">
-                <a href="index.html">The Cafe</a>
-            </div>
-            <nav class="main-nav">
+            <a class="logo" href="index.html">The Cafe</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bar"></span>
+                <span class="sr-only">Menu</span>
+            </button>
+            <nav class="main-nav" id="site-nav" aria-label="Main">
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="menu.html">Menu</a></li>
                     <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="page-header">
             <div class="container">
                 <h1>Get in Touch</h1>
@@ -40,7 +49,7 @@
             </div>
         </section>
 
-        <section class="contact-section">
+        <section class="section">
             <div class="container">
                 <div class="contact-grid">
                     <div class="contact-info">
@@ -49,19 +58,23 @@
 
                         <div class="info-item">
                             <h3>Address</h3>
-                            <p>123 Coffee Lane<br>Brewtown, CA 90210</p>
+                            <address>123 Coffee Lane<br>Brewtown</address>
                         </div>
 
                         <div class="info-item">
                             <h3>Hours</h3>
-                            <p>Mon - Fri: 7:00 AM - 8:00 PM</p>
-                            <p>Sat - Sun: 8:00 AM - 9:00 PM</p>
+                            <dl class="hours">
+                                <dt>Mon - Fri</dt>
+                                <dd>7:00 AM - 8:00 PM</dd>
+                                <dt>Sat - Sun</dt>
+                                <dd>8:00 AM - 9:00 PM</dd>
+                            </dl>
                         </div>
 
                         <div class="info-item">
                             <h3>Contact</h3>
-                            <p>Phone: (555) 123-4567</p>
-                            <p>Email: hello@thecafe.com</p>
+                            <p>Phone: <a href="tel:+15551234567">(555) 123-4567</a></p>
+                            <p>Email: <a href="mailto:hello@thecafe.example">hello@thecafe.example</a></p>
                         </div>
                     </div>
 
@@ -72,11 +85,11 @@
                         <form class="contact-form" id="contact-form">
                             <div class="form-group">
                                 <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required>
+                                <input type="text" id="name" name="name" autocomplete="name" required>
                             </div>
                             <div class="form-group">
                                 <label for="email">Email</label>
-                                <input type="email" id="email" name="email" required>
+                                <input type="email" id="email" name="email" autocomplete="email" required>
                             </div>
                             <div class="form-group">
                                 <label for="message">Message</label>
@@ -93,17 +106,35 @@
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2024 The Cafe. All rights reserved.</p>
-            <p>123 Coffee Lane, Brewtown</p>
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">The Cafe</p>
+                    <p>Coffee the old fashioned way.</p>
+                </div>
+                <div>
+                    <h2>Visit</h2>
+                    <p>123 Coffee Lane, Brewtown</p>
+                    <p>Mon - Fri: 7 AM - 8 PM<br>Sat - Sun: 8 AM - 9 PM</p>
+                </div>
+                <nav aria-label="Footer">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="game.html">The Daily Grind</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="footer-bottom">&copy; 2026 The Cafe. A fictional coffee shop.</p>
         </div>
     </footer>
 
     <!-- Game Floating Bubble -->
-    <a href="game.html" class="game-fab" title="Play The Daily Grind">
-        <span>Play<br>Game ☕</span>
+    <a href="game.html" class="game-fab" aria-label="Play The Daily Grind">
+        <span aria-hidden="true">Play<br>Game ☕</span>
     </a>
 
-    <script src="js/main.js"></script>
 </body>
 
 </html>
