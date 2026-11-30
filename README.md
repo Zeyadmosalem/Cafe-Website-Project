@@ -2,7 +2,7 @@
 
 Pre-order website for **SZ Coffee**: Dalgona iced coffee made fresh in Borg El Arab, Egypt, and delivered to students' doors.
 
-One drink (Dalgona Coffee, 16 oz) with three sugar levels at the same price. Customers fill in the order form, the site turns it into one message, and they send it to us on Instagram (or WhatsApp, once a number is set). There is no backend and no payment on the site: payment is InstaPay or Vodafone Cash after we confirm.
+One drink (Dalgona Coffee, 16 oz) with three sugar levels at the same price. Customers fill in the order form, the site turns it into one message, and they send it to us on Instagram (or WhatsApp, once a number is set). There is no backend and no payment on the site: payment is InstaPay or Vodafone Cash after we confirm, or cash on delivery.
 
 ![SZ Coffee home page](docs/screenshot-home.jpg)
 

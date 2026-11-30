@@ -55,6 +55,12 @@ test('the message lists cups, total and delivery details, and skips empty option
   assert.match(withExtras, /Preferred time: after 2 pm\nNotes: less ice$/);
 });
 
+test('cash on delivery is a valid payment and shows in the message', () => {
+  const order = { ...base(), payment: 'Cash on delivery' };
+  assert.deepEqual(lib.validateOrder(order), []);
+  assert.match(lib.buildOrderMessage(order), /Paying with: Cash on delivery/);
+});
+
 test('links', () => {
   assert.equal(lib.instagramLink(), 'https://ig.me/m/szcoffee.eg');
   const cfg = { ...lib.SZ_CONFIG, whatsappNumber: '201012345678' };
