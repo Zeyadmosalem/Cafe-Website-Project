@@ -4,6 +4,10 @@
 // tab. The PC sync tool (tools/sz_orders.py) reads the rows back with a GET
 // that must carry the secret SYNC_KEY. Setup steps: backend/SETUP.md.
 
+// Leave '' when the script is opened from the sheet (Extensions > Apps
+// Script). For a standalone script, put the sheet's id here: the long part
+// of its URL between /d/ and /edit.
+const SHEET_ID = '';
 const SHEET_NAME = 'Orders';
 const HEADERS = [
   'id', 'created_at', 'name', 'phone', 'address',
@@ -71,7 +75,7 @@ function text_(value) {
 }
 
 function sheet_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = book.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = book.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
