@@ -6,8 +6,8 @@
 // you change `price`, search index.html for "EGP" and change those too.
 
 const SZ_CONFIG = {
-    // Price of one 16 oz Dalgona Coffee, in EGP. Launch target is 45-50.
-    price: 45,
+    // Price of one 16 oz Dalgona Coffee, in EGP. Set to 50 on 2026-11-30.
+    price: 50,
 
     // Most cups one order can hold.
     maxCups: 10,
