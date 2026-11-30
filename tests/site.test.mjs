@@ -10,29 +10,11 @@ import test from 'node:test';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
-const PAGES = ['index.html', 'menu.html', 'about.html', 'contact.html', 'game.html'];
+const PAGES = ['index.html'];
 const html = Object.fromEntries(PAGES.map((p) => [p, read(p)]));
 
 // --- helpers --------------------------------------------------------------
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].slice(1).map((m) => [m[1], m[2] ?? '']));
-
-const menuItems = () => {
-  const items = {};
-  for (const [, id, body] of html['menu.html'].matchAll(/<article class="menu-item" id="([\w-]+)">([\s\S]*?)<\/article>/g)) {
-    items[id] = {
-      name: body.match(/<h3>(.*?)<\/h3>/)[1],
-      price: Number(body.match(/<p class="price">(\d+) EGP<\/p>/)[1]),
-      image: body.match(/<img src="([^"]+)"/)[1],
-    };
-  }
-  return items;
-};
-
-const loadBaristaPicks = () => {
-  const noop = () => {};
-  const document = { documentElement: { classList: { add: noop } }, addEventListener: noop };
-  return new Function('document', read('js/main.js') + '\n; return BARISTA_PICKS;')(document);
-};
 
 // --- page basics ----------------------------------------------------------
 for (const page of PAGES) {
@@ -76,39 +58,27 @@ for (const page of PAGES) {
 }
 
 test('CSS references resolve', () => {
-  for (const sheet of ['css/style.css', 'css/game.css']) {
-    for (const [, ref] of read(sheet).matchAll(/url\('([^']+)'\)/g)) {
-      if (ref.startsWith('data:')) continue;
-      assert.ok(existsSync(new URL(ref, new URL(sheet, root))), `${sheet} -> ${ref}`);
-    }
+  for (const [, ref] of read('css/style.css').matchAll(/url\('([^']+)'\)/g)) {
+    assert.ok(existsSync(new URL(ref, new URL('css/style.css', root))), `css/style.css -> ${ref}`);
   }
 });
 
-// --- Assistant Barista ----------------------------------------------------
-test('every barista pick is a real menu item with matching name, price and photo', () => {
-  const menu = menuItems();
-  const picks = loadBaristaPicks();
-  for (const [mood, pick] of Object.entries(picks)) {
-    const item = menu[pick.id];
-    assert.ok(item, `${mood}: "${pick.id}" is not on menu.html`);
-    assert.equal(pick.name, item.name, `${mood}: name drifted from the menu`);
-    assert.equal(pick.price, item.price, `${mood}: price drifted from the menu`);
-    assert.equal(pick.image, item.image, `${mood}: photo differs from the menu card`);
-  }
+// --- business settings ----------------------------------------------------
+const loadConfig = () => new Function(read('js/config.js') + '\n; return SZ_CONFIG;')();
+
+test('every price written in index.html matches js/config.js', () => {
+  const { price } = loadConfig();
+  const prices = [...html['index.html'].matchAll(/(\d+) EGP/g)].map((m) => Number(m[1]));
+  assert.ok(prices.length > 0);
+  for (const p of prices) assert.equal(p, price, 'index.html shows a price that differs from SZ_CONFIG.price');
 });
 
-test('every mood button on the home page has a pick, and every pick has a button', () => {
-  const picks = loadBaristaPicks();
-  const moods = [...html['index.html'].matchAll(/data-mood="([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual([...moods].sort(), Object.keys(picks).sort());
+test('the order form has a quantity input for every sugar level, and no others', () => {
+  const ids = [...html['index.html'].matchAll(/id="qty-([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids.sort(), loadConfig().sugarLevels.map((l) => l.id).sort());
 });
 
-test('home page favourites match the menu', () => {
-  const menu = Object.values(menuItems());
-  const favourites = html['index.html'].match(/id="favourites-title"[\s\S]*?<\/section>/)[0];
-  for (const [, name, price] of favourites.matchAll(/<h3>(.*?)<\/h3>\s*<p class="price">(\d+) EGP/g)) {
-    const item = menu.find((m) => m.name === name);
-    assert.ok(item, `favourite "${name}" is not on the menu`);
-    assert.equal(item.price, Number(price), `favourite "${name}" price drifted`);
-  }
+test('the payment choices match js/config.js', () => {
+  const methods = [...html['index.html'].matchAll(/name="payment" value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(methods, loadConfig().paymentMethods);
 });

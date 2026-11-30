@@ -1,168 +1,133 @@
-// Assistant Barista picks. Every id must be an item on menu.html with the
-// same name and price - tests/site.test.mjs checks this.
-const BARISTA_PICKS = {
-    tired: {
-        id: 'espresso',
-        name: 'Classic Espresso',
-        price: 65,
-        image: 'assets/images/espresso.jpg',
-        pitch: 'A double shot of pure energy to wake you up.'
-    },
-    relaxed: {
-        id: 'latte',
-        name: 'Cafe Latte',
-        price: 90,
-        image: 'assets/images/latte.jpg',
-        pitch: 'Smooth, creamy, and perfect for sipping slowly.'
-    },
-    adventurous: {
-        id: 'turkish-coffee',
-        name: 'Turkish Coffee',
-        price: 40,
-        image: 'assets/images/turkish-coffee.jpg',
-        pitch: 'Strong, unfiltered and full of character. Let the grounds settle before you sip.'
-    },
-    sweet: {
-        id: 'spanish-latte',
-        name: 'Spanish Latte',
-        price: 95,
-        image: 'assets/images/spanish-latte.jpg',
-        pitch: 'Condensed milk makes it a sweet treat with a coffee kick.'
-    },
-    hot: {
-        id: 'iced-latte',
-        name: 'Iced Latte',
-        price: 90,
-        image: 'assets/images/iced-latte.jpg',
-        pitch: 'Espresso over ice and cold milk. Instant relief.'
-    },
-    hungry: {
-        id: 'croissant',
-        name: 'Butter Croissant',
-        price: 50,
-        image: 'assets/images/croissant.jpg',
-        pitch: 'Flaky, buttery and baked this morning. Pairs with anything on the menu.'
-    }
-};
-
-// Lets the CSS collapse the mobile nav only when the toggle can work.
-document.documentElement.classList.add('js');
+// Page behaviour. Order logic lives in js/order.js, settings in js/config.js.
 
 document.addEventListener('DOMContentLoaded', () => {
-    initNav();
-    initImageFallbacks();
-    initBarista();
-    initContactForm();
+    showPrice();
+    initOrderForm();
 });
 
-function initNav() {
-    const toggle = document.querySelector('.nav-toggle');
-    const nav = document.getElementById('site-nav');
-    if (!toggle || !nav) return;
+function showPrice() {
+    document.querySelectorAll('[data-price]').forEach((el) => {
+        el.textContent = formatEGP(SZ_CONFIG.price);
+    });
+}
 
-    const setOpen = (open) => {
-        toggle.setAttribute('aria-expanded', String(open));
-        nav.classList.toggle('open', open);
+function initOrderForm() {
+    const form = document.getElementById('order-form');
+    if (!form) return;
+
+    const qtyInputs = SZ_CONFIG.sugarLevels.map((level) => document.getElementById(`qty-${level.id}`));
+    const countEl = document.getElementById('cup-count');
+    const totalEl = document.getElementById('order-total');
+    const errorsEl = document.getElementById('form-errors');
+
+    const readCups = () => Object.fromEntries(
+        SZ_CONFIG.sugarLevels.map((level, i) => [level.id, clampQty(qtyInputs[i].value)])
+    );
+
+    const updateTotal = () => {
+        const cups = readCups();
+        const n = countCups(cups);
+        countEl.textContent = `${n} ${n === 1 ? 'cup' : 'cups'}`;
+        totalEl.textContent = formatEGP(orderTotal(cups));
     };
 
-    toggle.addEventListener('click', () => {
-        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    qtyInputs.forEach((input) => {
+        input.max = SZ_CONFIG.maxCups;
+        input.addEventListener('input', updateTotal);
+        input.addEventListener('change', () => {
+            input.value = clampQty(input.value);
+            updateTotal();
+        });
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && nav.classList.contains('open')) {
-            setOpen(false);
-            toggle.focus();
-        }
+    form.querySelectorAll('.step').forEach((button) => {
+        button.addEventListener('click', () => {
+            const input = button.parentElement.querySelector('input');
+            input.value = clampQty(Number(input.value) + Number(button.dataset.step));
+            updateTotal();
+        });
     });
 
-    document.addEventListener('click', (event) => {
-        if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
-    });
-}
-
-// Replaces the old inline onerror handlers (which the CSP now blocks): a
-// failed photo is hidden and its slot's coffee-coloured background shows.
-function initImageFallbacks() {
-    const markMissing = (img) => img.parentElement.classList.add('img-missing');
-
-    document.querySelectorAll('.menu-img img, .about-img img').forEach((img) => {
-        // An image may have failed before this script ran.
-        if (img.complete && img.naturalWidth === 0) markMissing(img);
-        img.addEventListener('error', () => markMissing(img));
-    });
-}
-
-function initBarista() {
-    const modal = document.getElementById('barista-modal');
-    const openBtn = document.getElementById('start-assistant-btn');
-    if (!modal || !openBtn) return;
-
-    const closeBtn = modal.querySelector('.close-modal');
-    const step1 = document.getElementById('barista-step-1');
-    const resultStep = document.getElementById('barista-result');
-    const content = document.getElementById('recommendation-content');
-    const menuLink = document.getElementById('recommendation-link');
-
-    openBtn.addEventListener('click', () => {
-        resetBarista();
-        modal.showModal();
-    });
-
-    closeBtn.addEventListener('click', () => modal.close());
-
-    // Clicks on the backdrop land on the <dialog> element itself.
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) modal.close();
-    });
-
-    modal.querySelectorAll('.btn-option').forEach((button) => {
-        button.addEventListener('click', () => showRecommendation(button.dataset.mood));
-    });
-
-    document.getElementById('reset-barista').addEventListener('click', () => {
-        resetBarista();
-        step1.querySelector('.btn-option').focus();
-    });
-
-    function showRecommendation(mood) {
-        const pick = BARISTA_PICKS[mood] || BARISTA_PICKS.relaxed;
-
-        const img = document.createElement('img');
-        img.src = pick.image;
-        img.alt = '';
-        const name = document.createElement('h3');
-        name.textContent = pick.name;
-        const price = document.createElement('p');
-        price.className = 'price';
-        price.textContent = `${pick.price} EGP`;
-        const pitch = document.createElement('p');
-        pitch.textContent = pick.pitch;
-
-        content.replaceChildren(img, name, price, pitch);
-        menuLink.href = `menu.html#${pick.id}`;
-
-        step1.classList.add('hidden');
-        resultStep.classList.remove('hidden');
-        menuLink.focus();
-    }
-
-    function resetBarista() {
-        step1.classList.remove('hidden');
-        resultStep.classList.add('hidden');
-    }
-}
-
-// Contact Form (demo only - there is no backend, nothing is sent)
-function initContactForm() {
-    const contactForm = document.getElementById('contact-form');
-    if (!contactForm) return;
-
-    contactForm.addEventListener('submit', (event) => {
+    form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const status = document.getElementById('form-status');
-        status.textContent = 'Thanks for trying it. This is a demo form, so nothing was actually sent.';
-        status.hidden = false;
-        contactForm.reset();
+        const data = new FormData(form);
+        const order = {
+            cups: readCups(),
+            name: data.get('name'),
+            phone: data.get('phone'),
+            address: data.get('address'),
+            time: data.get('time'),
+            payment: data.get('payment'),
+            notes: data.get('notes'),
+        };
+
+        const problems = validateOrder(order);
+        if (problems.length) {
+            const list = document.createElement('ul');
+            problems.forEach((p) => {
+                const li = document.createElement('li');
+                li.textContent = p;
+                list.append(li);
+            });
+            errorsEl.replaceChildren(list);
+            errorsEl.hidden = false;
+            return;
+        }
+        errorsEl.hidden = true;
+        showOrderDialog(buildOrderMessage(order));
     });
+
+    updateTotal();
+}
+
+function clampQty(value) {
+    const n = Math.floor(Number(value)) || 0;
+    return Math.min(Math.max(n, 0), SZ_CONFIG.maxCups);
+}
+
+function showOrderDialog(message) {
+    const dialog = document.getElementById('order-dialog');
+    const textarea = document.getElementById('order-message');
+    const status = document.getElementById('copy-status');
+    const instructions = document.getElementById('send-instructions');
+    const whatsapp = document.getElementById('send-whatsapp');
+    const instagram = document.getElementById('send-instagram');
+    const channels = orderChannels();
+
+    textarea.value = message;
+    status.textContent = '';
+
+    whatsapp.hidden = !channels.includes('whatsapp');
+    whatsapp.href = channels.includes('whatsapp') ? whatsappLink(message) : '#order';
+    instagram.hidden = !channels.includes('instagram');
+    instagram.href = instagramLink();
+
+    instructions.textContent = channels.includes('whatsapp') && channels.length === 1
+        ? 'Tap the button and hit send in WhatsApp. Your order is already typed in.'
+        : `Copy the message, then paste it in a DM to @${SZ_CONFIG.instagram}.`;
+
+    if (!dialog.dataset.ready) {
+        dialog.dataset.ready = 'true';
+        dialog.querySelector('.close-modal').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+        document.getElementById('copy-order').addEventListener('click', () => copyMessage(textarea, status));
+        instagram.addEventListener('click', () => copyMessage(textarea, status));
+    }
+
+    dialog.showModal();
+    if (channels.includes('instagram')) copyMessage(textarea, status);
+}
+
+async function copyMessage(textarea, status) {
+    try {
+        await navigator.clipboard.writeText(textarea.value);
+        status.textContent = 'Copied! Paste it in the chat.';
+    } catch {
+        // Clipboard can be blocked (old browsers, some in-app browsers).
+        textarea.focus();
+        textarea.select();
+        status.textContent = 'Select the message above and copy it.';
+    }
 }

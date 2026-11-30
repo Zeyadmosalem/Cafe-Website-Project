@@ -5,200 +5,253 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Cafe - Classic Coffee Experience</title>
-    <meta name="description" content="The Cafe - Serving coffee the old fashioned way. Want coffee? This is the place.">
-    <meta name="theme-color" content="#6F4E37">
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Google Fonts -->
+    <title>SZ Coffee | Iced coffee delivered in Borg El Arab</title>
+    <meta name="description" content="Dalgona iced coffee, made fresh in Borg El Arab and delivered to your door. Pre-order only.">
+    <meta name="theme-color" content="#330E07">
+    <meta property="og:title" content="SZ Coffee">
+    <meta property="og:description" content="Iced coffee, made fresh and delivered to your door. Borg El Arab, pre-order only.">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js" defer></script>
+    <script src="js/order.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="main-header">
-        <div class="container">
-            <a class="logo" href="index.html">The Cafe</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle-bar"></span>
-                <span class="sr-only">Menu</span>
-            </button>
-            <nav class="main-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="SZ Coffee, back to top">
+                <img src="assets/img/logo.png" alt="" width="56" height="56">
+            </a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="#drink">The drink</a></li>
+                    <li><a href="#how">How it works</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                 </ul>
             </nav>
+            <a class="btn btn-small" href="#order">Pre-order</a>
         </div>
     </header>
 
     <main id="main">
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Want coffee? <span>This is the place.</span></h1>
-                <p>Experiencing coffee the old fashioned way.</p>
-                <a href="menu.html" class="btn">View Menu</a>
-            </div>
-        </section>
-
-        <section class="section intro">
-            <div class="container">
-                <h2>Classic &amp; Peaceful</h2>
-                <p>At The Cafe, we believe in the timeless art of coffee making. No gimmicks, just pure, high-quality
-                    beans brewed with expertise and patience. Step into our world of calm and aroma.</p>
-            </div>
-        </section>
-
-        <section class="section section-alt" aria-labelledby="favourites-title">
-            <div class="container">
-                <h2 id="favourites-title" class="section-intro">House Favourites</h2>
-                <div class="menu-grid">
-                    <article class="menu-item">
-                        <div class="menu-img">
-                            <img src="assets/images/spanish-latte.jpg" alt="" width="800" height="1200"
-                                loading="lazy">
-                        </div>
-                        <div class="menu-details">
-                            <div class="menu-heading">
-                                <h3>Spanish Latte</h3>
-                                <p class="price">95 EGP</p>
-                            </div>
-                            <p class="desc">Espresso with normal and condensed milk, slightly sweeter than a regular
-                                latte.</p>
-                        </div>
-                    </article>
-                    <article class="menu-item">
-                        <div class="menu-img">
-                            <img src="assets/images/turkish-coffee.jpg" alt="" width="800" height="800"
-                                loading="lazy">
-                        </div>
-                        <div class="menu-details">
-                            <div class="menu-heading">
-                                <h3>Turkish Coffee</h3>
-                                <p class="price">40 EGP</p>
-                            </div>
-                            <p class="desc">Traditional unfiltered coffee, finely ground and simmered. Served with a
-                                glass of water.</p>
-                        </div>
-                    </article>
-                    <article class="menu-item">
-                        <div class="menu-img">
-                            <img src="assets/images/cheesecake.jpg" alt="" width="800" height="1000" loading="lazy">
-                        </div>
-                        <div class="menu-details">
-                            <div class="menu-heading">
-                                <h3>Cherry Cheesecake</h3>
-                                <p class="price">75 EGP</p>
-                            </div>
-                            <p class="desc">Baked New York style on a biscuit base, topped with sour cherries.</p>
-                        </div>
-                    </article>
-                </div>
-                <p class="section-cta"><a href="menu.html" class="btn btn-primary">See the Full Menu</a></p>
-            </div>
-        </section>
-
-        <section class="section teaser">
-            <div class="container">
-                <h2>Not sure what to order?</h2>
-                <p>Let our Assistant Barista help you decide.</p>
-                <button id="start-assistant-btn" class="btn btn-secondary" type="button" aria-haspopup="dialog">Ask
-                    the Barista</button>
-            </div>
-        </section>
-
-        <section class="section section-alt teaser">
-            <div class="container">
-                <h2>The Daily Grind</h2>
-                <p>Think you have what it takes to be a master barista? Catch the falling beans and keep the coffee
-                    flowing in our mini-game.</p>
-                <a href="game.html" class="btn btn-primary">Play Now</a>
-            </div>
-        </section>
-
-        <section class="section" aria-labelledby="visit-title">
-            <div class="container">
-                <h2 id="visit-title" class="section-intro">Come Visit</h2>
-                <div class="visit-grid">
-                    <div>
-                        <h3>Find Us</h3>
-                        <p>123 Coffee Lane<br>Brewtown</p>
-                    </div>
-                    <div>
-                        <h3>Weekdays</h3>
-                        <p>7:00 AM - 8:00 PM</p>
-                    </div>
-                    <div>
-                        <h3>Weekends</h3>
-                        <p>8:00 AM - 9:00 PM</p>
+        <section class="hero" id="top">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="kicker">Borg El Arab · pre-order only</p>
+                    <h1>Iced coffee, made fresh &amp; delivered to your door.</h1>
+                    <p class="lede">Whipped Dalgona coffee over ice and cold milk. No queues, no café prices, no
+                        walking in the heat.</p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#order">Pre-order now</a>
+                        <p class="price-tag"><span data-price>45 EGP</span> <small>per cup</small></p>
                     </div>
                 </div>
+                <img class="hero-cup" src="assets/img/iced-coffee.png" alt="SZ Coffee iced coffee cup sticker"
+                    width="520" height="520">
+            </div>
+        </section>
+
+        <div class="waves" aria-hidden="true"></div>
+
+        <section class="section" id="drink" aria-labelledby="drink-title">
+            <div class="container drink">
+                <div class="drink-card">
+                    <p class="kicker">The one and only</p>
+                    <h2 id="drink-title">Dalgona Coffee</h2>
+                    <p>Nescafe whipped into a thick, golden foam, then spooned over ice and cold milk. Stir it up and
+                        sip. Every cup is made by hand, just for your order.</p>
+                    <ul class="facts">
+                        <li><strong>16 oz</strong> cup with lid &amp; straw</li>
+                        <li><strong data-price>45 EGP</strong> any sugar level</li>
+                        <li><strong>Delivered</strong> to your door</li>
+                    </ul>
+                </div>
+
+                <div class="sugar">
+                    <h3>Pick your sugar</h3>
+                    <ul class="sugar-list">
+                        <li>
+                            <span class="sugar-name">Light</span>
+                            <span>Just the sugar in the foam. For people who want to taste the coffee.</span>
+                        </li>
+                        <li>
+                            <span class="sugar-name">Normal</span>
+                            <span>A little sweetness in the milk too. Most people's favourite.</span>
+                        </li>
+                        <li>
+                            <span class="sugar-name">Extra</span>
+                            <span>For the sweet tooth.</span>
+                        </li>
+                    </ul>
+                    <p class="note">No zero-sugar option, sorry: the foam needs a little sugar to hold its shape.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark" id="how" aria-labelledby="how-title">
+            <div class="container">
+                <h2 id="how-title">How it works</h2>
+                <ol class="steps">
+                    <li>
+                        <h3>Pick your cups</h3>
+                        <p>Choose how many and how sweet in the form below.</p>
+                    </li>
+                    <li>
+                        <h3>Send your order</h3>
+                        <p>We put your order into one message for you. Just send it to us.</p>
+                    </li>
+                    <li>
+                        <h3>Pay</h3>
+                        <p>We confirm your order and delivery time, then you pay with InstaPay or Vodafone Cash.</p>
+                    </li>
+                    <li>
+                        <h3>Stay chill</h3>
+                        <p>We make it fresh and bring it to your door.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section" id="order" aria-labelledby="order-title">
+            <div class="container order-wrap">
+                <div class="order-intro">
+                    <h2 id="order-title">Pre-order</h2>
+                    <p>Fill this in and we'll turn it into a message for you to send us. Nothing is charged here.</p>
+                    <img src="assets/img/good-days.png" alt="Good days start with coffee sticker" width="320"
+                        height="320" loading="lazy">
+                </div>
+
+                <form id="order-form" class="order-form" novalidate>
+                    <fieldset class="cups">
+                        <legend>Your cups</legend>
+                        <div class="cup-row">
+                            <label for="qty-light">Light sugar</label>
+                            <div class="stepper">
+                                <button type="button" class="step" data-step="-1" aria-label="One less Light">−</button>
+                                <input id="qty-light" name="light" type="number" inputmode="numeric" min="0" max="10" value="0">
+                                <button type="button" class="step" data-step="1" aria-label="One more Light">+</button>
+                            </div>
+                        </div>
+                        <div class="cup-row">
+                            <label for="qty-normal">Normal sugar</label>
+                            <div class="stepper">
+                                <button type="button" class="step" data-step="-1" aria-label="One less Normal">−</button>
+                                <input id="qty-normal" name="normal" type="number" inputmode="numeric" min="0" max="10" value="1">
+                                <button type="button" class="step" data-step="1" aria-label="One more Normal">+</button>
+                            </div>
+                        </div>
+                        <div class="cup-row">
+                            <label for="qty-extra">Extra sugar</label>
+                            <div class="stepper">
+                                <button type="button" class="step" data-step="-1" aria-label="One less Extra">−</button>
+                                <input id="qty-extra" name="extra" type="number" inputmode="numeric" min="0" max="10" value="0">
+                                <button type="button" class="step" data-step="1" aria-label="One more Extra">+</button>
+                            </div>
+                        </div>
+                        <p class="total" aria-live="polite"><span id="cup-count">1 cup</span> · <strong
+                                id="order-total">45 EGP</strong></p>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="name">Your name</label>
+                        <input id="name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Mobile number</label>
+                        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                            placeholder="010 1234 5678" required>
+                        <p class="hint">So we can call when we're at your door.</p>
+                    </div>
+                    <div class="field">
+                        <label for="address">Deliver to</label>
+                        <input id="address" name="address" type="text" placeholder="Dorm, building and room number"
+                            required>
+                    </div>
+                    <div class="field">
+                        <label for="time">Preferred time <span class="optional">(optional)</span></label>
+                        <input id="time" name="time" type="text" placeholder="e.g. tomorrow before my 10 AM class">
+                    </div>
+                    <fieldset class="field payment">
+                        <legend>Paying with</legend>
+                        <label class="choice"><input type="radio" name="payment" value="InstaPay" checked>
+                            InstaPay</label>
+                        <label class="choice"><input type="radio" name="payment" value="Vodafone Cash"> Vodafone
+                            Cash</label>
+                    </fieldset>
+                    <div class="field">
+                        <label for="notes">Notes <span class="optional">(optional)</span></label>
+                        <textarea id="notes" name="notes" rows="2"></textarea>
+                    </div>
+
+                    <div id="form-errors" class="form-errors" role="alert" hidden></div>
+                    <button class="btn btn-block" type="submit">Prepare my order</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+            <div class="container faq">
+                <h2 id="faq-title">Questions</h2>
+                <details>
+                    <summary>Why pre-order only?</summary>
+                    <p>We make every cup fresh by hand, so we need to know how many to make. That way nothing sits
+                        around getting watery.</p>
+                </details>
+                <details>
+                    <summary>Where do you deliver?</summary>
+                    <p>To students' doors in Borg El Arab. Put your dorm, building and room in the order and we'll
+                        confirm it works when we reply.</p>
+                </details>
+                <details>
+                    <summary>When do I pay?</summary>
+                    <p>After we confirm your order. We take InstaPay and Vodafone Cash.</p>
+                </details>
+                <details>
+                    <summary>Can I get it without sugar?</summary>
+                    <p>Not quite: the whipped foam needs a little sugar to hold. Light is the least sweet option.
+                    </p>
+                </details>
+                <details>
+                    <summary>When will my coffee arrive?</summary>
+                    <p>We'll agree on a delivery time when we reply to your order.</p>
+                </details>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <p class="footer-brand">The Cafe</p>
-                    <p>Coffee the old fashioned way.</p>
-                </div>
-                <div>
-                    <h2>Visit</h2>
-                    <p>123 Coffee Lane, Brewtown</p>
-                    <p>Mon - Fri: 7 AM - 8 PM<br>Sat - Sun: 8 AM - 9 PM</p>
-                </div>
-                <nav aria-label="Footer">
-                    <h2>Explore</h2>
-                    <ul>
-                        <li><a href="menu.html">Menu</a></li>
-                        <li><a href="about.html">Our Story</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="game.html">The Daily Grind</a></li>
-                    </ul>
-                </nav>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <img src="assets/img/coffee-seal.png" alt="" width="120" height="120" loading="lazy">
+            <div>
+                <p class="footer-tag">Good days start with coffee.</p>
+                <ul class="socials">
+                    <li><a href="https://www.instagram.com/szcoffee.eg/" rel="noopener">Instagram @szcoffee.eg</a></li>
+                    <li><a href="https://www.tiktok.com/@szcoffee.eg" rel="noopener">TikTok @szcoffee.eg</a></li>
+                </ul>
+                <p class="small">&copy; 2026 SZ Coffee · Borg El Arab, Egypt</p>
             </div>
-            <p class="footer-bottom">&copy; 2026 The Cafe. A fictional coffee shop.</p>
         </div>
     </footer>
 
-    <!-- Game Floating Bubble -->
-    <a href="game.html" class="game-fab" title="Play The Daily Grind">
-        <span>Play<br>Game <span aria-hidden="true">☕</span></span>
-    </a>
-
-    <!-- Assistant Barista Dialog -->
-    <dialog id="barista-modal" class="modal" aria-labelledby="barista-title">
+    <dialog id="order-dialog" class="modal" aria-labelledby="order-dialog-title">
         <button class="close-modal" type="button" aria-label="Close">&times;</button>
-        <div id="barista-step-1" class="barista-step">
-            <h2 id="barista-title">Hello! I'm your Assistant Barista.</h2>
-            <p>How are you feeling right now?</p>
-            <div class="options-grid">
-                <button class="btn btn-option" type="button" data-mood="tired">Tired &amp; Need Energy</button>
-                <button class="btn btn-option" type="button" data-mood="relaxed">Relaxed &amp; Chill</button>
-                <button class="btn btn-option" type="button" data-mood="adventurous">Adventurous</button>
-                <button class="btn btn-option" type="button" data-mood="sweet">Craving Something Sweet</button>
-                <button class="btn btn-option" type="button" data-mood="hot">Too Hot Outside</button>
-                <button class="btn btn-option" type="button" data-mood="hungry">A Little Hungry</button>
-            </div>
-        </div>
-        <div id="barista-result" class="barista-step hidden">
-            <h2>I recommend...</h2>
-            <div id="recommendation-content" class="recommendation" aria-live="polite"></div>
-            <div class="btn-row">
-                <a id="recommendation-link" class="btn btn-primary" href="menu.html">See it on the Menu</a>
-                <button id="reset-barista" class="btn btn-secondary" type="button">Ask Again</button>
-            </div>
+        <h2 id="order-dialog-title">Your order is ready</h2>
+        <p id="send-instructions">Send this message to us to place your order.</p>
+        <label class="sr-only" for="order-message">Order message</label>
+        <textarea id="order-message" class="order-message" rows="11" readonly></textarea>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+        <div class="btn-row">
+            <a id="send-whatsapp" class="btn" href="#order" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+            <a id="send-instagram" class="btn" href="#order" target="_blank" rel="noopener" hidden>Open Instagram DM</a>
+            <button id="copy-order" class="btn btn-ghost" type="button">Copy message</button>
         </div>
     </dialog>
 </body>
