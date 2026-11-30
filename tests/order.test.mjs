@@ -8,7 +8,7 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const lib = new Function(
   read('js/config.js') + read('js/order.js') +
-  '\n; return { SZ_CONFIG, countCups, orderTotal, validateOrder, buildOrderMessage, whatsappLink, instagramLink, orderChannels };'
+  '\n; return { makeOrderId, orderPayload, hasOrdersEndpoint, SZ_CONFIG, countCups, orderTotal, validateOrder, buildOrderMessage, whatsappLink, instagramLink, orderChannels };'
 )();
 
 const base = () => ({
@@ -73,4 +73,31 @@ test('channels fall back to Instagram when no WhatsApp number is set', () => {
   assert.deepEqual(lib.orderChannels(cfg('whatsapp')), ['instagram']);
   assert.deepEqual(lib.orderChannels(cfg('whatsapp', '201012345678')), ['whatsapp']);
   assert.deepEqual(lib.orderChannels(cfg('both', '201012345678')), ['whatsapp', 'instagram']);
+});
+
+test('order ids are short, upper-case and match what the Sheet accepts', () => {
+  const id = lib.makeOrderId(Date.UTC(2026, 11, 1), () => 0.5);
+  assert.match(id, /^SZ-[A-Z0-9]{4,12}$/);
+  assert.notEqual(lib.makeOrderId(1, () => 0), lib.makeOrderId(2, () => 0));
+});
+
+test('the message carries the order id when there is one', () => {
+  assert.match(lib.buildOrderMessage({ ...base(), id: 'SZ-ABC123' }), /^Hi SZ Coffee! New pre-order SZ-ABC123:/);
+});
+
+test('payload sends every sugar level, the price and trimmed fields', () => {
+  const p = lib.orderPayload({ ...base(), id: 'SZ-ABC123', time: ' 3pm ' });
+  assert.deepEqual(p.cups, { light: 1, normal: 2, extra: 0 });
+  assert.equal(p.price, lib.SZ_CONFIG.price);
+  assert.equal(p.name, 'Mona');
+  assert.equal(p.phone, '01012345678');
+  assert.equal(p.time, '3pm');
+  assert.equal(p.website, '');
+});
+
+test('only an Apps Script web app URL turns saving on', () => {
+  const cfg = (ordersEndpoint) => ({ ...lib.SZ_CONFIG, ordersEndpoint });
+  assert.equal(lib.hasOrdersEndpoint(cfg('')), false);
+  assert.equal(lib.hasOrdersEndpoint(cfg('https://evil.example/exec')), false);
+  assert.equal(lib.hasOrdersEndpoint(cfg('https://script.google.com/macros/s/AKfy-cb_123/exec')), true);
 });

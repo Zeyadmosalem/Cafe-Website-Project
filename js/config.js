@@ -19,6 +19,11 @@ const SZ_CONFIG = {
     // 'whatsapp' and 'both' need whatsappNumber below.
     orderChannel: 'instagram',
 
+    // Google Apps Script web app that saves each order to the Google Sheet
+    // (see backend/SETUP.md). Looks like
+    // 'https://script.google.com/macros/s/XXXX/exec'. Leave '' to not save.
+    ordersEndpoint: '',
+
     instagram: 'szcoffee.eg',
     tiktok: 'szcoffee.eg',
 

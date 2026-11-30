@@ -82,3 +82,8 @@ test('the payment choices match js/config.js', () => {
   const methods = [...html['index.html'].matchAll(/name="payment" value="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(methods, loadConfig().paymentMethods);
 });
+
+test('the CSP lets the page reach Google Apps Script and nothing else', () => {
+  const csp = html['index.html'].match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.match(csp, /connect-src https:\/\/script\.google\.com https:\/\/script\.googleusercontent\.com;/);
+});

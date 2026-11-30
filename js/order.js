@@ -37,7 +37,7 @@ function buildOrderMessage(order, config = SZ_CONFIG) {
     const count = countCups(order.cups);
 
     const lines = [
-        'Hi SZ Coffee! New pre-order:',
+        order.id ? `Hi SZ Coffee! New pre-order ${order.id}:` : 'Hi SZ Coffee! New pre-order:',
         '',
         `Dalgona Coffee (16 oz): ${cupLines.join(', ')}`,
         `Cups: ${count}`,
@@ -67,4 +67,31 @@ function orderChannels(config = SZ_CONFIG) {
     if (config.orderChannel === 'whatsapp' && hasWhatsapp) return ['whatsapp'];
     if (config.orderChannel === 'both' && hasWhatsapp) return ['whatsapp', 'instagram'];
     return ['instagram'];
+}
+
+// Short order number customers can quote, e.g. SZ-MI4K2Q7X.
+function makeOrderId(now = Date.now(), random = Math.random) {
+    const time = now.toString(36).toUpperCase().slice(-6);
+    const tail = Math.floor(random() * 36 * 36).toString(36).toUpperCase().padStart(2, '0');
+    return `SZ-${time}${tail}`;
+}
+
+function hasOrdersEndpoint(config = SZ_CONFIG) {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.ordersEndpoint || '');
+}
+
+// What the website sends to backend/apps-script.gs.
+function orderPayload(order, config = SZ_CONFIG) {
+    return {
+        id: order.id,
+        cups: Object.fromEntries(config.sugarLevels.map((l) => [l.id, Number(order.cups[l.id]) || 0])),
+        price: config.price,
+        name: order.name.trim(),
+        phone: order.phone.replace(/\s+/g, ''),
+        address: order.address.trim(),
+        payment: order.payment,
+        time: (order.time || '').trim(),
+        notes: (order.notes || '').trim(),
+        website: order.website || '',
+    };
 }
