@@ -12,7 +12,7 @@ Everything that changes lives in [`js/config.js`](js/config.js):
 
 | Setting | What it does |
 |---|---|
-| `price` | Price of one cup in EGP. Also update the `45 EGP` text in `index.html` (a test checks they match). |
+| `price` | Price of one cup in EGP. Also update the `50 EGP` text in `index.html` (a test checks they match). |
 | `orderChannel` | `'instagram'`, `'whatsapp'` or `'both'` |
 | `whatsappNumber` | e.g. `'201012345678'`. Needed for WhatsApp. |
 | `maxCups` | Most cups in one order |
