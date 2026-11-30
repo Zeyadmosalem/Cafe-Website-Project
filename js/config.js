@@ -33,5 +33,5 @@ const SZ_CONFIG = {
         { id: 'extra', name: 'Extra' },
     ],
 
-    paymentMethods: ['InstaPay', 'Vodafone Cash'],
+    paymentMethods: ['InstaPay', 'Vodafone Cash', 'Cash on delivery'],
 };
