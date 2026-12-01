@@ -695,3 +695,21 @@ details p {
     height: 1px;
     overflow: hidden;
 }
+
+/* Game teaser */
+.game-teaser-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+}
+
+.game-teaser p {
+    max-width: 52ch;
+}
+
+.game-teaser .btn {
+    border-color: var(--cream);
+    box-shadow: 4px 4px 0 var(--latte);
+}

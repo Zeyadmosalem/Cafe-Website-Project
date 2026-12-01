@@ -6,6 +6,12 @@ One drink (Dalgona Coffee, 16 oz) with three sugar levels at the same price. Cus
 
 ![SZ Coffee home page](docs/screenshot-home.jpg)
 
+## The Daily Grind
+
+[`game.html`](game.html) is a small canvas arcade game: catch the falling coffee beans in an SZ iced coffee before you run out of lives. Mouse, touch or ← → / A D; P or Esc pauses, and the best score is kept in `localStorage`. It's drawn in code, no sprites, in the site's cream, chocolate and latte.
+
+![The Daily Grind](docs/screenshot-game.jpg)
+
 ## Changing the price or how orders arrive
 
 Everything that changes lives in [`js/config.js`](js/config.js):
@@ -23,6 +29,9 @@ Everything that changes lives in [`js/config.js`](js/config.js):
 
 ```
 index.html          The whole site: hero, the drink, how it works, order form, FAQ
+game.html           The Daily Grind game
+css/game.css        Game styling
+js/game.js          Game loop
 css/style.css       Retro 70s styling: cream #FAE3A8, chocolate #330E07, latte #987854
 js/config.js        Business settings
 js/order.js         Order logic (totals, validation, message, links), no DOM
