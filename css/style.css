@@ -713,3 +713,50 @@ details p {
     border-color: var(--cream);
     box-shadow: 4px 4px 0 var(--latte);
 }
+
+/* Drifting coffee beans behind every section. The layer is one tile larger
+   than its section and moves exactly one tile, so the loop is seamless.
+   Transform-only animation, so it stays cheap to draw. */
+.hero,
+.section,
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero::before,
+.section::before,
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: -240px;
+    left: -240px;
+    right: 0;
+    bottom: 0;
+    background: url('../assets/img/bean-pattern.svg') 0 0 / 240px 240px repeat;
+    opacity: 0.14;
+    z-index: -1;
+    pointer-events: none;
+    animation: beans-drift 40s linear infinite;
+}
+
+.hero::before,
+.section-dark::before,
+.site-footer::before {
+    opacity: 0.22;
+}
+
+@keyframes beans-drift {
+    to {
+        transform: translate(240px, 240px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .section::before,
+    .site-footer::before {
+        animation: none;
+    }
+}
