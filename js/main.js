@@ -48,10 +48,14 @@ function initOrderForm() {
         });
     });
 
-    form.addEventListener('submit', (event) => {
+    const submitBtn = form.querySelector('button[type=submit]');
+
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
         const order = {
+            id: makeOrderId(),
+            website: data.get('website'),
             cups: readCups(),
             name: data.get('name'),
             phone: data.get('phone'),
@@ -74,7 +78,17 @@ function initOrderForm() {
             return;
         }
         errorsEl.hidden = true;
-        showOrderDialog(buildOrderMessage(order));
+
+        let saved = null;
+        if (hasOrdersEndpoint()) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving your order…';
+            saved = await saveOrder(order);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send my order';
+        }
+        showOrderDialog(buildOrderMessage(order), order.id, saved);
+        if (saved) form.reset(), updateTotal();
     });
 
     updateTotal();
@@ -85,11 +99,35 @@ function clampQty(value) {
     return Math.min(Math.max(n, 0), SZ_CONFIG.maxCups);
 }
 
-function showOrderDialog(message) {
+// Apps Script doesn't answer CORS preflights, so this is a "simple" no-cors
+// request: the response is unreadable, but a resolved fetch means Google got
+// the order. Returns true when sent, false when the network failed.
+async function saveOrder(order) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+        await fetch(SZ_CONFIG.ordersEndpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(orderPayload(order)),
+            signal: controller.signal,
+        });
+        return true;
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// saved: true (stored), false (tried and failed) or null (saving is off).
+function showOrderDialog(message, orderId, saved) {
     const dialog = document.getElementById('order-dialog');
     const textarea = document.getElementById('order-message');
     const status = document.getElementById('copy-status');
     const instructions = document.getElementById('send-instructions');
+    const title = document.getElementById('order-dialog-title');
     const whatsapp = document.getElementById('send-whatsapp');
     const instagram = document.getElementById('send-instagram');
     const channels = orderChannels();
@@ -102,9 +140,15 @@ function showOrderDialog(message) {
     instagram.hidden = !channels.includes('instagram');
     instagram.href = instagramLink();
 
-    instructions.textContent = channels.includes('whatsapp') && channels.length === 1
+    const how = channels.includes('whatsapp') && channels.length === 1
         ? 'Tap the button and hit send in WhatsApp. Your order is already typed in.'
         : `Copy the message, then paste it in a DM to @${SZ_CONFIG.instagram}.`;
+    title.textContent = saved ? 'Order received!' : 'Your order is ready';
+    instructions.textContent = saved
+        ? `Your order number is ${orderId}. We'll contact you to confirm. Want it faster? ${how}`
+        : saved === false
+            ? `We couldn't save your order online, so please send it to us. ${how}`
+            : `Send this message to us to place your order. ${how}`;
 
     if (!dialog.dataset.ready) {
         dialog.dataset.ready = 'true';

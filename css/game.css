@@ -1,0 +1,252 @@
+/* The Daily Grind, in SZ Coffee's retro 70s look: cream on dark chocolate
+   with a latte accent, same tokens as css/style.css. */
+:root {
+    --cream: #FAE3A8;
+    --cream-light: #FFF6E0;
+    --chocolate: #330E07;
+    --latte: #987854;
+    --font-display: 'Fraunces', 'Cooper Black', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--chocolate);
+    color: var(--cream);
+    font-family: var(--font-body);
+    touch-action: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--latte);
+    outline-offset: 3px;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 35%, #4A1D12 0%, var(--chocolate) 70%);
+}
+
+/* The site's latte/cream stripes along the bottom. */
+.waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(50px, 9vh, 90px);
+    background: url('../assets/img/waves.svg') center / 100% 100% no-repeat;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+}
+
+canvas {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD */
+.ui-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.hud-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.score-label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    color: var(--latte);
+}
+
+.score-val {
+    font: 900 3rem/1 var(--font-display);
+    font-variation-settings: 'SOFT' 100;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--chocolate);
+    background: var(--cream);
+    border: 3px solid var(--cream);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: 700 0.95rem/1 var(--font-body);
+    box-shadow: 3px 3px 0 var(--latte);
+    cursor: pointer;
+}
+
+.lives-container {
+    display: flex;
+    gap: 10px;
+}
+
+.life-bean {
+    width: 30px;
+    height: 30px;
+}
+
+/* Menus */
+.menu-screen {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(51, 14, 7, 0.88);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    text-align: center;
+}
+
+/* Visibility flips on instantly when showing (so buttons can take focus
+   right away) and only lags behind the fade when hiding. */
+.menu-screen.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+}
+
+.game-logo {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 0.5rem;
+}
+
+h1,
+h2 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    line-height: 1.05;
+    color: var(--cream);
+    margin: 0 0 0.75rem;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    margin: 0 0 1.75rem;
+    opacity: 0.9;
+}
+
+.controls-hint {
+    font-size: 0.95rem;
+    margin: 1.5rem 0 0;
+    max-width: 30rem;
+    opacity: 0.75;
+}
+
+.best-line {
+    font: 800 1.2rem var(--font-display);
+    color: var(--latte);
+    margin: 0 0 1.25rem;
+    min-height: 1.5em;
+}
+
+.final-score {
+    margin-bottom: 0.5rem;
+}
+
+.final-score .subtitle {
+    margin-bottom: 0.25rem;
+}
+
+.final-score-val {
+    font: 900 4rem/1 var(--font-display);
+    margin: 0;
+}
+
+.return-link {
+    margin-top: 1.5rem;
+    color: var(--cream);
+    text-underline-offset: 4px;
+}
+
+.btn-game {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--chocolate);
+    border: 3px solid var(--cream);
+    border-radius: 999px;
+    padding: 14px 36px;
+    font: 700 1.25rem/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--latte);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-game + .btn-game {
+    margin-top: 1rem;
+}
+
+.btn-alt {
+    background: transparent;
+    color: var(--cream);
+    font-size: 1rem;
+    padding: 10px 24px;
+}
+
+.btn-game:active,
+.back-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--latte);
+}
+
+@media (hover: hover) {
+    .btn-game:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 7px 7px 0 var(--latte);
+    }
+}
+
+@media (max-width: 480px) {
+    .score-val {
+        font-size: 2.2rem;
+    }
+
+    .back-btn {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-screen,
+    .btn-game {
+        transition: none;
+    }
+}

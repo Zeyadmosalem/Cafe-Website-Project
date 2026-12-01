@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SZ Coffee | Iced coffee delivered in Borg El Arab</title>
     <meta name="description" content="Dalgona iced coffee, made fresh in Borg El Arab and delivered to your door. Pre-order only.">
@@ -35,6 +35,7 @@
                     <li><a href="#drink">The drink</a></li>
                     <li><a href="#how">How it works</a></li>
                     <li><a href="#faq">FAQ</a></li>
+                    <li><a href="game.html">Game</a></li>
                 </ul>
             </nav>
             <a class="btn btn-small" href="#order">Pre-order</a>
@@ -106,7 +107,7 @@
                     </li>
                     <li>
                         <h3>Send your order</h3>
-                        <p>We put your order into one message for you. Just send it to us.</p>
+                        <p>Tap the button and your order comes to us. You also get a copy to DM us if you like.</p>
                     </li>
                     <li>
                         <h3>Pay</h3>
@@ -124,7 +125,7 @@
             <div class="container order-wrap">
                 <div class="order-intro">
                     <h2 id="order-title">Pre-order</h2>
-                    <p>Fill this in and we'll turn it into a message for you to send us. Nothing is charged here.</p>
+                    <p>Fill this in and send it to us. Nothing is charged here.</p>
                     <img src="assets/img/good-days.png" alt="Good days start with coffee sticker" width="320"
                         height="320" loading="lazy">
                 </div>
@@ -193,9 +194,25 @@
                         <textarea id="notes" name="notes" rows="2"></textarea>
                     </div>
 
+                    <div class="trap" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div id="form-errors" class="form-errors" role="alert" hidden></div>
-                    <button class="btn btn-block" type="submit">Prepare my order</button>
+                    <button class="btn btn-block" type="submit">Send my order</button>
                 </form>
+            </div>
+        </section>
+
+        <section class="section section-dark game-teaser" aria-labelledby="game-title">
+            <div class="container game-teaser-inner">
+                <div>
+                    <h2 id="game-title">Waiting for your coffee?</h2>
+                    <p>Play The Daily Grind: catch the falling beans in your SZ iced coffee before you run out of
+                        lives. Works with a mouse, your finger or the arrow keys.</p>
+                </div>
+                <a class="btn" href="game.html">Play the game</a>
             </div>
         </section>
 
@@ -237,6 +254,7 @@
                 <ul class="socials">
                     <li><a href="https://www.instagram.com/szcoffee.eg/" rel="noopener">Instagram @szcoffee.eg</a></li>
                     <li><a href="https://www.tiktok.com/@szcoffee.eg" rel="noopener">TikTok @szcoffee.eg</a></li>
+                    <li><a href="game.html">The Daily Grind (game)</a></li>
                 </ul>
                 <p class="small">&copy; 2026 SZ Coffee · Borg El Arab, Egypt</p>
             </div>
@@ -246,7 +264,7 @@
     <dialog id="order-dialog" class="modal" aria-labelledby="order-dialog-title">
         <button class="close-modal" type="button" aria-label="Close">&times;</button>
         <h2 id="order-dialog-title">Your order is ready</h2>
-        <p id="send-instructions">Send this message to us to place your order.</p>
+        <p id="send-instructions"></p>
         <label class="sr-only" for="order-message">Order message</label>
         <textarea id="order-message" class="order-message" rows="11" readonly></textarea>
         <p id="copy-status" class="copy-status" aria-live="polite"></p>

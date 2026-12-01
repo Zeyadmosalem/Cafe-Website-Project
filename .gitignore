@@ -12,3 +12,9 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Local order data and the sync key never go to GitHub
+tools/orders.db
+tools/orders.csv
+tools/sz_orders_config.json
+__pycache__/

@@ -10,7 +10,7 @@ import test from 'node:test';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
-const PAGES = ['index.html'];
+const PAGES = ['index.html', 'game.html'];
 const html = Object.fromEntries(PAGES.map((p) => [p, read(p)]));
 
 // --- helpers --------------------------------------------------------------
@@ -58,8 +58,10 @@ for (const page of PAGES) {
 }
 
 test('CSS references resolve', () => {
-  for (const [, ref] of read('css/style.css').matchAll(/url\('([^']+)'\)/g)) {
-    assert.ok(existsSync(new URL(ref, new URL('css/style.css', root))), `css/style.css -> ${ref}`);
+  for (const sheet of ['css/style.css', 'css/game.css']) {
+    for (const [, ref] of read(sheet).matchAll(/url\('([^']+)'\)/g)) {
+      assert.ok(existsSync(new URL(ref, new URL(sheet, root))), `${sheet} -> ${ref}`);
+    }
   }
 });
 
@@ -81,4 +83,9 @@ test('the order form has a quantity input for every sugar level, and no others',
 test('the payment choices match js/config.js', () => {
   const methods = [...html['index.html'].matchAll(/name="payment" value="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(methods, loadConfig().paymentMethods);
+});
+
+test('the CSP lets the page reach Google Apps Script and nothing else', () => {
+  const csp = html['index.html'].match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.match(csp, /connect-src https:\/\/script\.google\.com https:\/\/script\.googleusercontent\.com;/);
 });
